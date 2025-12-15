@@ -1,0 +1,1 @@
+{"version":3,"file":"timeController.js","sourceRoot":"","sources":["../../src/controllers/timeController.ts"],"names":[],"mappings":";;;AACA,yDAAyD;AAElD,MAAM,cAAc,GAAG,CAAC,GAAY,EAAE,GAAa,EAAE,EAAE;IAC1D,MAAM,WAAW,GAAG,IAAA,4BAAc,GAAE,CAAC;IACrC,GAAG,CAAC,MAAM,CAAC,GAAG,CAAC,CAAC,IAAI,CAAC,WAAW,CAAC,CAAC;AACtC,CAAC,CAAC;AAHW,QAAA,cAAc,kBAGzB"}
