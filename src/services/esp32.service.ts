@@ -1,11 +1,8 @@
-import {
-    ScheduleESP32ResponseModel,
-    ScheduleModel,
-} from "../schemas/schedule.schema";
+import { Schedule, ScheduleESP32Response } from "../schemas/schedule.schema";
 
 export const scheduleTask = async (
-    body: ScheduleModel
-): Promise<ScheduleESP32ResponseModel | never> => {
+    body: Schedule
+): Promise<ScheduleESP32Response | never> => {
     try {
         const response = await fetch("192.168.3.95/schedule", {
             method: "POST",
@@ -14,7 +11,7 @@ export const scheduleTask = async (
             },
             body: JSON.stringify(body),
         });
-        const data: ScheduleESP32ResponseModel = await response.json();
+        const data: ScheduleESP32Response = await response.json();
         return data;
     } catch (error) {
         throw new Error("ESP32 Server cannot be reached");

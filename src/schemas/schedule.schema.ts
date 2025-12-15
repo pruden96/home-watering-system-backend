@@ -13,6 +13,6 @@ export const scheduleESP32Response = z.object({
     content: scheduleSchema,
 });
 
-export type ScheduleESP32ResponseModel = z.infer<typeof scheduleESP32Response>;
+export type ScheduleESP32Response = z.infer<typeof scheduleESP32Response>;
 
-export type ScheduleModel = z.infer<typeof scheduleSchema>;
+export type Schedule = z.infer<typeof scheduleSchema>;
