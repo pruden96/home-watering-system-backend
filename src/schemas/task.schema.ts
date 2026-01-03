@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const TaskSchema = z.object({
     id: z.uuid().optional(),
-    dayOfWeek: z.number().int().min(0).max(7),
+    dayOfWeek: z.array(z.number().int().min(0).max(7)),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
     duration: z.number().int().min(1).max(120),
@@ -10,7 +10,7 @@ export const TaskSchema = z.object({
 });
 
 export const ManualTaskSchema = z.object({
-    type: z.string(),
+    // type: z.string(),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
     duration: z.number().int().min(1).max(120),

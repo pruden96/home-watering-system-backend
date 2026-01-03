@@ -8,6 +8,7 @@ import {
     registerTask,
     setTaskAsActive,
     startManualWatering,
+    updateTask,
 } from "../services/irrigation.service";
 import { getCurrentTime, getRemainingTime } from "../services/time.service";
 import { getIO } from "../socket";
@@ -49,6 +50,16 @@ export const scheduleTask = async (req: Request, res: Response) => {
         const task = TaskSchema.parse(req.body);
         await registerTask(task);
         res.status(201).json({ message: "Task scheduled", content: task });
+    } catch (error: any) {
+        res.status(400).json({ Error: error.message });
+    }
+};
+
+export const updateScheduledTask = async (req: Request, res: Response) => {
+    try {
+        const task = TaskSchema.parse(req.body);
+        await updateTask(task);
+        res.status(201).json({ message: "Task updated", content: task });
     } catch (error: any) {
         res.status(400).json({ Error: error.message });
     }

@@ -6,6 +6,7 @@ import {
     scheduleTask,
     setActiveTask,
     startManualIrrigation,
+    updateScheduledTask,
 } from "../controllers/irrigation.controller";
 
 export const irrigationRouter = express.Router();
@@ -17,4 +18,6 @@ irrigationRouter.post("/status", setActiveTask);
 irrigationRouter.post("/schedule", scheduleTask);
 irrigationRouter.post("/irrigate", startManualIrrigation);
 
-irrigationRouter.post("/status-delete", removeActiveTask);
+irrigationRouter.put("/schedule", updateScheduledTask);
+
+irrigationRouter.delete("/schedule", removeActiveTask);
