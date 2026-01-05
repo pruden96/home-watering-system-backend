@@ -1,5 +1,6 @@
 # Dependencias
 /node_modules
+/repositories
 
 # Archivos de compilación de TypeScript
 # Usualmente es el directorio 'dist' o 'build'

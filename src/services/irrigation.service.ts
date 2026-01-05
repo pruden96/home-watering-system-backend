@@ -17,7 +17,7 @@ import { getRemainingTime } from "./time.service";
 
 // ----- UTILS -----
 const sendPOSTRequest = async (
-    body: Task | Schedule | ManualTask,
+    body: Task | Schedule | ManualTask | { stopped: boolean },
     endpoint: string
 ): Promise<void | never> => {
     const controller = new AbortController();
@@ -53,7 +53,13 @@ const idValidationWrapper = async (
     const id = task.id;
     if (typeof id === "string") {
         await coreOperation(id);
-        await syncSchedule();
+        syncSchedule();
+        // try {
+        //     syncSchedule(); // Estoy eliminando el await
+        // } catch (error) {
+        //     console.error("ESP32 sync failed:", (error as Error).message);
+        //     // NO relanzar el error
+        // }
     } else {
         throw new Error("Invalid Task ID");
     }
@@ -90,13 +96,24 @@ export const setTaskAsActive = async (
 // Sync schdelue between server and ESP32
 const syncSchedule = async (): Promise<void> => {
     const schedule = await getAll();
-    await sendPOSTRequest(schedule, "/schedule");
+    try {
+        await sendPOSTRequest(schedule, "/schedule"); // Estoy eliminando el await
+    } catch (error) {
+        console.error("ESP32 sync failed:", (error as Error).message);
+    }
+    // sendPOSTRequest(schedule, "/schedule"); // Estoy eliminando el await
 };
 
 // Create scheduled tassk
 export const registerTask = async (task: Task): Promise<void> => {
     await addTask(task);
-    await syncSchedule();
+    // try {
+    //     syncSchedule(); // Estoy eliminando el await
+    // } catch (error) {
+    //     console.error("ESP32 sync failed:", (error as Error).message);
+    //     // NO relanzar el error
+    // }
+    syncSchedule();
 };
 
 // Retrieve schedule
@@ -120,10 +137,20 @@ export const deleteTask = async (task: Task): Promise<void> => {
 // Delete active task
 export const deleteActiveTask = async (): Promise<void> => {
     await deleteSingleData();
+    try {
+        await sendPOSTRequest({ stopped: true }, "/stop");
+        console.log("Enviando post stop");
+    } catch (error) {
+        console.error("ESP32 sync failed:", (error as Error).message);
+    }
 };
 
 export const startManualWatering = async (task: Task): Promise<void> => {
-    await sendPOSTRequest(task, "/irrigate");
+    try {
+        await sendPOSTRequest(task, "/irrigate");
+    } catch (error) {
+        console.error("ESP32 sync failed:", (error as Error).message);
+    }
     // await setTaskAsActive(task);
 };
 // <------- END ------->

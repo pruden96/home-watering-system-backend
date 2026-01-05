@@ -38,12 +38,12 @@ export const getCurrentTime = () => {
         year: Number(formattedDate[3]),
         month: Number(formattedDate[1]),
         day: Number(formattedDate[2]),
-        dayOfWeek: dayIndex,
+        dayOfWeek: dayIndex as number,
         hour: Number(formattedDate[4]),
         minute: Number(formattedDate[5]),
         second: Number(formattedDate[6]),
     };
-    console.log(dayNameShort);
+    // console.log(dayNameShort);
     return currentTime;
 };
 
