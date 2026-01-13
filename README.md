@@ -9,7 +9,7 @@ It handles business logic, state synchronization via WebSockets, and connectivit
 This repository acts as the core logic layer. The complete system consists of three distinct parts:
 
 -   **Backend (This Repo):** Node.js/Express server handling API requests and WebSocket events.
--   **Frontend:** React web application for control and monitoring [].
+-   **Frontend:** React web application for control and monitoring [https://github.com/pruden96/home-watering-system-frontend].
 -   **IoT Firmware:** C++ code running on ESP32 units for valve execution [].
 
 ## Features
