@@ -1,15 +1,14 @@
 # Dependencias
-node_modules
-repositories
+node_modules/
+repositories/
 
 # Archivos de compilación de TypeScript
-# Usualmente es el directorio 'dist' o 'build'
-dist
-build
+dist/
+build/
 
 # Variables de entorno y secretos
 .env
-config/config.env # Ya que tienes uno dentro de 'config'
+config/config.env
 *.env
 
 # Archivos de logs
