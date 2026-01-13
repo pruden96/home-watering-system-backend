@@ -156,15 +156,3 @@ export const updateScheduledTask = async (
         release();
     }
 };
-
-// (async () => {
-//     const task: Task = {
-//         dayOfWeek: 1,
-//         hour: 13,
-//         minute: 15,
-//         duration: 8,
-//         active: true,
-//     };
-
-//     console.log(await getActiveTask());
-// })();

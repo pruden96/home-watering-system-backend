@@ -24,4 +24,3 @@ irrigationRouter.post("/irrigation", stopActiveTask);
 irrigationRouter.put("/schedule", updateScheduledTask);
 
 irrigationRouter.delete("/schedule", deleteScheduledTask);
-// irrigationRouter.delete("/irrigation", stopActiveTask);

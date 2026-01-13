@@ -54,12 +54,6 @@ const idValidationWrapper = async (
     if (typeof id === "string") {
         await coreOperation(id);
         syncSchedule();
-        // try {
-        //     syncSchedule(); // Estoy eliminando el await
-        // } catch (error) {
-        //     console.error("ESP32 sync failed:", (error as Error).message);
-        //     // NO relanzar el error
-        // }
     } else {
         throw new Error("Invalid Task ID");
     }
@@ -101,18 +95,11 @@ const syncSchedule = async (): Promise<void> => {
     } catch (error) {
         console.error("ESP32 sync failed:", (error as Error).message);
     }
-    // sendPOSTRequest(schedule, "/schedule"); // Estoy eliminando el await
 };
 
 // Create scheduled tassk
 export const registerTask = async (task: Task): Promise<void> => {
     await addTask(task);
-    // try {
-    //     syncSchedule(); // Estoy eliminando el await
-    // } catch (error) {
-    //     console.error("ESP32 sync failed:", (error as Error).message);
-    //     // NO relanzar el error
-    // }
     syncSchedule();
 };
 
@@ -151,6 +138,5 @@ export const startManualWatering = async (task: Task): Promise<void> => {
     } catch (error) {
         console.error("ESP32 sync failed:", (error as Error).message);
     }
-    // await setTaskAsActive(task);
 };
 // <------- END ------->

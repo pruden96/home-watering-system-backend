@@ -39,7 +39,6 @@ export const startManualIrrigation = async (
     try {
         const currentTime = getCurrentTime();
         const body: Task = {
-            // Corregir dayOfWeek is array
             ...req.body,
             dayOfWeek: [currentTime["dayOfWeek"]],
             hour: currentTime["hour"],
