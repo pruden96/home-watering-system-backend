@@ -11,7 +11,7 @@ export const getCurrentTime = () => {
         minute: "2-digit",
         second: "2-digit",
         weekday: "short",
-        hour12: false, // Importante para formato 24h
+        hour12: false, // 24h
     });
 
     const dayNameShort = dateStringGMT4.split(",")[0]?.trim() as string;
@@ -38,29 +38,24 @@ export const getCurrentTime = () => {
         year: Number(formattedDate[3]),
         month: Number(formattedDate[1]),
         day: Number(formattedDate[2]),
-        dayOfWeek: dayIndex,
+        dayOfWeek: dayIndex as number,
         hour: Number(formattedDate[4]),
         minute: Number(formattedDate[5]),
         second: Number(formattedDate[6]),
     };
-    console.log(dayNameShort);
+
     return currentTime;
 };
 
 export const getRemainingTime = (task: ActiveTask): number => {
     const now = new Date();
 
-    // 1. Establecer la hora de inicio de la tarea para el día de HOY
     const startTime = new Date(now.getTime());
     startTime.setHours(task.hour, task.minute, 0, 0); // H:M:0:0
 
-    // 2. Establecer la hora de finalización
-    // Clona la hora de inicio y añade la duración
     const endTime = new Date(startTime.getTime());
     endTime.setMinutes(startTime.getMinutes() + task.duration);
 
-    // 3. Comprobar si la tarea está actualmente en curso
-    // No está en curso si 'now' es ANTES del inicio O DESPUÉS del final
     if (
         now.getTime() < startTime.getTime() ||
         now.getTime() > endTime.getTime()
@@ -68,10 +63,7 @@ export const getRemainingTime = (task: ActiveTask): number => {
         return 0;
     }
 
-    // 4. Si la tarea está activa, calcular la diferencia
     const diffInMs = endTime.getTime() - now.getTime();
 
-    // 5. Convertir milisegundos a minutos y redondear hacia arriba
-    // (Si quedan 30 segundos, se considera 1 minuto restante)
     return Math.ceil(diffInMs / (1000 * 60));
 };
