@@ -1,10 +1,12 @@
+import { Config } from "../config/Config";
 import { ESP32ConnectionError } from "../errors/ESP32ConnectionError";
 import { Schedule, ScheduleESP32Response } from "../schemas/schedule.schema";
 
+// DEPRECATED. DO NOT USE
 export const scheduleTask = async (
     body: Schedule
 ): Promise<ScheduleESP32Response | never> => {
-    const response = await fetch("192.168.3.95/schedule", {
+    const response = await fetch(`${Config.BASE_URL}/schedule`, {
         method: "POST",
         headers: {
             "Content-type": "application/json",

@@ -1,5 +1,4 @@
 import cors from "cors";
-import dotenv from "dotenv";
 import express from "express";
 import { createServer } from "http";
 import morgan from "morgan";
@@ -8,7 +7,6 @@ import { irrigationRouter } from "./routes/irrigation.routes";
 import { timeRouter } from "./routes/time.routes";
 import { initSocket } from "./socket";
 
-dotenv.config({ path: "./src/config/config.env" });
 const app = express();
 
 const httpServer = createServer(app);

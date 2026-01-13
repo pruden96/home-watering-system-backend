@@ -1,3 +1,4 @@
+import { Config } from "../config/Config";
 import type {
     ActiveTask,
     ManualTask,
@@ -24,7 +25,7 @@ const sendPOSTRequest = async (
     const timeoutDuration = 3000; // 3 seconds
     const timeoutId = setTimeout(() => controller.abort(), timeoutDuration);
 
-    const url = `http://192.168.3.95:80${endpoint}`;
+    const url = `${Config.BASE_URL}${endpoint}`;
     try {
         const response = await fetch(url, {
             method: "POST",
